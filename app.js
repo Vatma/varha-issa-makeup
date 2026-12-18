@@ -344,7 +344,7 @@ function validate() {
     mark(form.address, address.length < 3);
     if (address.length < 3) errors.push('اكتبي العنوان');
   }
-  return { errors, name, phone, time, atHome, address, notes: form.notes.value.trim() };
+  return { errors, name, phone, time, atHome, address, notes: form.notes ? form.notes.value.trim() : '' };
 }
 
 form.addEventListener('submit', async (e) => {
