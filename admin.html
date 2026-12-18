@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة الإدارة — Varha Issa Makeup</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#C2185B">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="admin.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- تسجيل الدخول -->
+  <section id="loginView" class="admin-login" hidden>
+    <form id="loginForm" class="login-card">
+      <a class="brand" dir="ltr" lang="en" href="./"><img src="icons/icon.svg" alt="" width="36" height="36"><span>Varha Issa Makeup</span></a>
+      <h1>لوحة الإدارة</h1>
+      <label class="field"><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="username" required dir="ltr"></label>
+      <label class="field"><span>كلمة المرور</span><input type="password" name="password" autocomplete="current-password" required dir="ltr"></label>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="btn btn-primary btn-block" type="submit">دخول</button>
+    </form>
+  </section>
+
+  <!-- اللوحة -->
+  <div id="appView" hidden>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" dir="ltr" lang="en" href="./" target="_blank"><img src="icons/icon.svg" alt="" width="32" height="32"><span>Varha Issa</span></a>
+        <button class="btn btn-small btn-ghost" id="logoutBtn" type="button">خروج</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="bookings" aria-selected="true">الحجوزات <span class="badge" id="newCount" hidden>0</span></button>
+        <button class="tab" role="tab" data-tab="videos" aria-selected="false">الفيديوهات</button>
+        <button class="tab" role="tab" data-tab="settings" aria-selected="false">الإعدادات</button>
+      </nav>
+
+      <!-- الحجوزات -->
+      <section class="panel" id="tab-bookings">
+        <div class="toolbar">
+          <select id="bookingFilter" aria-label="تصفية">
+            <option value="upcoming">القادمة</option>
+            <option value="today">اليوم</option>
+            <option value="new">الجديدة فقط</option>
+            <option value="past">السابقة</option>
+            <option value="all">الكل</option>
+          </select>
+          <button class="btn btn-small btn-ghost" id="refreshBtn" type="button">↻ تحديث</button>
+        </div>
+        <div id="reminders"></div>
+        <div class="list" id="bookingList"></div>
+      </section>
+
+      <!-- الفيديوهات -->
+      <section class="panel" id="tab-videos" hidden>
+        <form id="videoForm" class="card-form">
+          <h2 style="margin:0">إضافة فيديو</h2>
+          <div class="grid-2">
+            <label class="field"><span>العنوان</span><input type="text" name="title" maxlength="150" required placeholder="مثال: مكياج عروس ناعم"></label>
+            <label class="field"><span>السعر</span><input type="text" name="price" maxlength="50" placeholder="مثال: 15000"></label>
+          </div>
+          <label class="field"><span>ملف الفيديو (حتى 50MB)</span><input type="file" name="video" accept="video/mp4,video/webm,video/quicktime" required></label>
+          <label class="field"><span>صورة الغلاف <small class="muted">(اختياري — تُولَّد تلقائياً من الفيديو)</small></span><input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label>
+          <img id="coverPreview" class="cover-preview" alt="معاينة الغلاف" hidden>
+          <div class="progress" id="uploadProgress" hidden><div></div></div>
+          <p class="form-error" id="videoError" role="alert"></p>
+          <button class="btn btn-primary" type="submit" id="videoSubmit">رفع ونشر</button>
+        </form>
+        <div class="list" id="videoList"></div>
+      </section>
+
+      <!-- الإعدادات -->
+      <section class="panel" id="tab-settings" hidden>
+        <form id="settingsForm" class="card-form">
+          <h2 style="margin:0">إعدادات العمل</h2>
+          <div class="grid-2">
+            <label class="field"><span>اسم المحل</span><input type="text" name="shop_name" maxlength="80" dir="auto"></label>
+            <label class="field"><span>رقم واتساب (مع 222)</span><input type="tel" name="whatsapp_phone" inputmode="numeric" maxlength="15" placeholder="222XXXXXXXX" dir="ltr"></label>
+            <label class="field"><span>بداية العمل</span><input type="time" name="work_start" required></label>
+            <label class="field"><span>نهاية العمل</span><input type="time" name="work_end" required></label>
+            <label class="field"><span>مدة الموعد (بالدقائق)</span>
+              <select name="slot_minutes">
+                <option value="30">30 دقيقة</option><option value="45">45 دقيقة</option>
+                <option value="60">ساعة</option><option value="90">ساعة ونصف</option>
+                <option value="120">ساعتان</option><option value="180">3 ساعات</option>
+              </select>
+            </label>
+          </div>
+          <div class="field"><span>أيام الإجازة</span><div class="days-off" id="daysOff"></div></div>
+          <hr style="border:0;border-top:1px solid var(--border);width:100%">
+          <label class="check"><input type="checkbox" name="home_service_enabled"><span>تفعيل خدمة التنقل إلى المنزل</span></label>
+          <div class="grid-2">
+            <label class="field"><span>رسوم التنقل</span><input type="text" name="home_service_fee" maxlength="50" placeholder="مثال: 2000"></label>
+            <label class="field"><span>المناطق المخدومة</span><input type="text" name="home_service_areas" maxlength="300" placeholder="مثال: جميع أحياء نواذيبو"></label>
+          </div>
+          <p class="form-error" id="settingsError" role="alert"></p>
+          <button class="btn btn-primary" type="submit">حفظ الإعدادات</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

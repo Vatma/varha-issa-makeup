@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Varha Issa Makeup</title>
+  <meta name="description" content="Varha Issa Makeup — خبيرة مكياج في نواذيبو. شاهدي الأعمال واحجزي موعدك بسهولة.">
+  <meta name="theme-color" content="#C2185B">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Varha Issa Makeup">
+  <meta property="og:description" content="خبيرة مكياج في نواذيبو — احجزي موعدك الآن">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" dir="ltr" lang="en">
+        <img src="icons/icon.svg" alt="" width="36" height="36">
+        <span id="brandName">Varha Issa Makeup</span>
+      </a>
+      <a class="btn btn-small btn-primary" href="#" id="headerBook">احجزي موعداً</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">خبيرة مكياج · نواذيبو</p>
+        <h1 class="hero-title">إطلالتك في يومك المميز</h1>
+        <p class="hero-text">شاهدي أعمالي واختاري الإطلالة التي تناسبك، ثم احجزي موعدك في دقيقة.</p>
+        <ul class="info-list" id="infoList" aria-label="معلومات العمل"></ul>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="worksTitle">
+      <h2 class="section-title" id="worksTitle">أعمالي</h2>
+      <div id="notice" class="notice" hidden></div>
+      <div id="videoList" class="video-grid" aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p dir="ltr" lang="en" class="footer-brand">Varha Issa Makeup</p>
+      <p>نواذيبو، موريتانيا</p>
+      <p><a href="#" id="footerWa" hidden>تواصلي عبر واتساب</a></p>
+    </div>
+  </footer>
+
+  <!-- نافذة الحجز -->
+  <dialog id="bookingDialog" class="modal" aria-labelledby="bookingTitle">
+    <div class="modal-head">
+      <h2 id="bookingTitle">حجز موعد</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق">✕</button>
+    </div>
+
+    <form id="bookingForm" novalidate>
+      <p class="service-chip" id="serviceLabel"></p>
+
+      <label class="field">
+        <span>الاسم</span>
+        <input name="name" type="text" autocomplete="name" maxlength="80" required>
+      </label>
+
+      <label class="field">
+        <span>رقم الهاتف</span>
+        <div class="phone-wrap" dir="ltr">
+          <span class="phone-prefix">+222</span>
+          <input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="XXXXXXXX" required>
+        </div>
+      </label>
+
+      <div class="field">
+        <span>التاريخ</span>
+        <div class="day-chips" id="dayChips"></div>
+        <input name="date" type="date" required>
+        <small class="field-hint" id="dateHint"></small>
+      </div>
+
+      <div class="field">
+        <span>الوقت</span>
+        <div class="slots" id="slots"><p class="muted">اختاري التاريخ أولاً</p></div>
+      </div>
+
+      <div id="homeBox" class="home-box" hidden>
+        <label class="check">
+          <input type="checkbox" name="atHome">
+          <span>خدمة التنقل إلى منزلي</span>
+        </label>
+        <p class="muted small" id="homeInfo"></p>
+        <label class="field" id="addressField" hidden>
+          <span>العنوان</span>
+          <textarea name="address" rows="2" maxlength="300" placeholder="الحي، أقرب معلم..."></textarea>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>ملاحظات <small class="muted">(اختياري)</small></span>
+        <textarea name="notes" rows="2" maxlength="500"></textarea>
+      </label>
+
+      <p class="form-error" id="formError" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn">تأكيد الحجز</button>
+    </form>
+
+    <div id="bookingDone" class="done" hidden>
+      <div class="done-icon">✓</div>
+      <h3>شكراً لكِ!</h3>
+      <p>تم تسجيل حجزك بنجاح. سأتواصل معكِ لتأكيد الموعد قريباً 🌸</p>
+      <a class="btn btn-wa btn-block" id="doneWa" target="_blank" rel="noopener">إرسال تفاصيل الحجز عبر واتساب</a>
+      <button type="button" class="btn btn-ghost btn-block" data-close>إغلاق</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

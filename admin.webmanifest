@@ -1,0 +1,18 @@
+{
+  "name": "Varha Issa — الإدارة",
+  "short_name": "إدارة Varha",
+  "description": "لوحة إدارة الحجوزات والفيديوهات",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./admin.html",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7F9",
+  "theme_color": "#C2185B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
