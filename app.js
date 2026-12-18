@@ -7,7 +7,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 const TZ = 'Africa/Nouakchott';
 const COUNTRY_CODE = '222';
 const CURRENCY = 'أوقية';
-const CITY = 'نواذيبو';
+const CITY = 'نواكشوط';
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const DEFAULTS = {
   shop_name: 'Varha Issa Makeup', whatsapp_phone: '',

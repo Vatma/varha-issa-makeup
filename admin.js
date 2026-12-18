@@ -65,7 +65,13 @@ $('#loginForm').addEventListener('submit', async (e) => {
   $('#loginError').textContent = '';
   await busy(btn, async () => {
     const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value });
-    if (error) $('#loginError').textContent = 'البريد أو كلمة المرور غير صحيحة';
+    if (!error) return;
+    const msg = String(error.code || error.message || '').toLowerCase();
+    $('#loginError').textContent = msg.includes('not_confirmed') || msg.includes('not confirmed')
+      ? 'البريد لم يُؤكَّد بعد. افتحي رسالة التأكيد أو فعّلي الحساب من Supabase.'
+      : msg.includes('fetch') || msg.includes('network')
+        ? 'تعذر الاتصال، تحققي من الإنترنت وحاولي مجدداً.'
+        : 'البريد أو كلمة المرور غير صحيحة';
   });
 });
 $('#logoutBtn').addEventListener('click', () => sb.auth.signOut());

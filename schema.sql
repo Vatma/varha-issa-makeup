@@ -61,7 +61,7 @@ create index if not exists videos_created_idx on public.videos (created_at desc)
 
 -- ---------------------------------------------------------------------
 -- 2) التحقق من الحجز الجديد (تاريخ، أيام الإجازة، ساعات العمل، العنوان)
---    التوقيت: نواذيبو = Africa/Nouakchott (UTC)
+--    التوقيت: نواكشوط = Africa/Nouakchott (UTC)
 -- ---------------------------------------------------------------------
 
 create or replace function public.validate_booking()
