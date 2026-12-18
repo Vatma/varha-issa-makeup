@@ -144,7 +144,7 @@ function renderVideos() {
     const actions = el('div', { class: 'card-actions' },
       el('button', { class: 'btn btn-primary', type: 'button', onclick: () => openBooking(v) }, 'احجزي الآن'),
       hasWa
-        ? el('a', { class: 'btn btn-wa', href: waLink(`السلام عليكم، أريد حجز: ${v.title}`), target: '_blank', rel: 'noopener' }, 'اطلبي عبر واتساب')
+        ? el('button', { class: 'btn btn-wa', type: 'button', onclick: () => openBooking(v) }, 'احجزي عبر واتساب')
         : null,
       el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => shareVideo(v), style: hasWa ? null : 'grid-column: 1 / -1' }, 'شاركي'),
     );
@@ -430,7 +430,9 @@ function showDone(b) {
   btn.hidden = !hasWa;
   if (hasWa) {
     btn.href = waLink(msg);
-    window.open(btn.href, '_blank', 'noopener'); // إن منعه المتصفح يبقى الزر متاحاً
+    // فتح واتساب تلقائياً؛ إن منع المتصفح النافذة نفتحه في نفس الصفحة
+    const w = window.open(btn.href, '_blank');
+    if (!w) location.href = btn.href;
   }
 }
 
