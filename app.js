@@ -394,18 +394,34 @@ form.addEventListener('submit', async (e) => {
 });
 
 function showDone(b) {
-  const place = b.at_home ? `في المنزل 🚗\n🏠 العنوان: ${b.address}` : `في الصالون (${CITY})`;
+  const day = DAYS[dow(b.booking_date)];
+  const date = new Date(`${b.booking_date}T12:00:00Z`).toLocaleDateString('ar-u-nu-latn', {
+    timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+  });
+  const time = fmtTime(toMin(b.booking_time));
+  const phone = `+${COUNTRY_CODE} ${b.customer_phone}`;
+  const place = b.at_home ? `في المنزل 🚗 — ${b.address}` : `في الصالون (${CITY})`;
+
+  // الرسالة: الاسم، الهاتف، اليوم، الوقت أولاً
   const msg = [
     'السلام عليكم 🌸',
     'حجز جديد من الموقع:',
+    '',
     `👤 الاسم: ${b.customer_name}`,
-    `📞 الهاتف: +${COUNTRY_CODE} ${b.customer_phone}`,
+    `📞 رقم الهاتف: ${phone}`,
+    `📅 اليوم: ${day} ${date}`,
+    `⏰ الوقت: ${time}`,
+    '',
     `💄 الخدمة: ${b.service_title}`,
-    `📅 التاريخ: ${fmtDate(b.booking_date)}`,
-    `⏰ الوقت: ${fmtTime(toMin(b.booking_time))}`,
     `📍 المكان: ${place}`,
     b.notes ? `📝 ملاحظات: ${b.notes}` : null,
-  ].filter(Boolean).join('\n');
+  ].filter((x) => x != null).join('\n');
+
+  // ملخص الحجز على الشاشة
+  const rows = [['الاسم', b.customer_name], ['الهاتف', phone], ['اليوم', `${day} ${date}`], ['الوقت', time]];
+  $('#doneSummary').replaceChildren(...rows.flatMap(([k, v]) => [
+    el('dt', {}, k), el('dd', k === 'الهاتف' ? { dir: 'ltr', style: 'text-align:right' } : {}, v),
+  ]));
 
   form.hidden = true;
   $('#bookingDone').hidden = false;

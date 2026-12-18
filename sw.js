@@ -1,5 +1,5 @@
 // Service Worker — غيّري رقم النسخة عند كل تحديث كبير لإجبار تحديث الملفات
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `varha-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'admin.html', 'style.css', 'app.js', 'admin.js', 'config.js',
